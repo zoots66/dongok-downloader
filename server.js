@@ -11,9 +11,9 @@ const fs = require('fs');
 // KONFIGURASI GREENLOCK (SSL OTOMATIS)
 // ============================================
 // GANTI dengan domain dan email TUAN!
-const DOMAIN = 'domain-anda.com'; // <-- GANTI dengan domain Tuan (contoh: dongok.webhostmost.com)
-const EMAIL = 'email-anda@gmail.com'; // <-- GANTI dengan email Tuan
-const USE_GREENLOCK = true; // Set false kalau coba di localhost
+const DOMAIN = 'dongok-downloader.onrender.com'; // <-- GANTI dengan domain Tuan (contoh: dongok.webhostmost.com)
+const EMAIL = 'vinxzzroxy@gmail.com'; // <-- GANTI dengan email Tuan
+const USE_GREENLOCK = false; // Set false kalau coba di localhost
 
 // ============================================
 // MIDDLEWARE
