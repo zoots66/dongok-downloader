@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>DONGOK TikTok Downloader</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            padding: 2rem 1.5rem;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff8a5c, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .header p {
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff8a5c;
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+        
+        .input-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 1.5rem;
+        }
+        
+        .url-input-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .url-input-wrapper {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.3rem 0.3rem 0.3rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .url-input-wrapper:focus-within {
+            border-color: #ff8a5c;
+            box-shadow: 0 0 0 3px rgba(255, 138, 92, 0.2);
+        }
+        
+        .url-input-wrapper input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 1rem 0.5rem;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .url-input-wrapper input::placeholder {
+            color: #64748b;
+        }
+        
+        .url-input-wrapper button {
+            background: linear-gradient(135deg, #ff8a5c, #ff6b6b);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 3rem;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .url-input-wrapper button:hover {
+            transform: scale(1.02);
+            filter: brightness(1.1);
+        }
+        
+        .url-input-wrapper button:active {
+            transform: scale(0.98);
+        }
+        
+        .format-selector {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0 0.5rem;
+        }
+        
+        .format-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            transition: background 0.2s;
+        }
+        
+        .format-option:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .format-option input[type="radio"] {
+            accent-color: #ff8a5c;
+            width: 1.2rem;
+            height: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .format-option span {
+            color: white;
+            font-weight: 500;
+        }
+        
+        .message-area {
+            margin-top: 1rem;
+            padding: 0.8rem 1.2rem;
+            border-radius: 1rem;
+            display: none;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .message-area.show {
+            display: flex;
+        }
+        
+        .message-area.success {
+            background: rgba(46, 125, 50, 0.2);
+            border: 1px solid #2e7d32;
+            color: #81c784;
+        }
+        
+        .message-area.error {
+            background: rgba(183, 28, 28, 0.2);
+            border: 1px solid #b71c1c;
+            color: #ef5350;
+        }
+        
+        .message-area.warning {
+            background: rgba(230, 81, 0, 0.2);
+            border: 1px solid #e65100;
+            color: #ffb74d;
+        }
+        
+        .message-area.info {
+            background: rgba(2, 136, 209, 0.2);
+            border: 1px solid #0288d1;
+            color: #4fc3f7;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.8rem;
+            margin: 2rem 0 1.5rem;
+        }
+        
+        .feature-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.8rem;
+            border-radius: 1rem;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .feature-item span {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+        
+        .footer a {
+            color: #ff8a5c;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .url-input-wrapper {
+                flex-direction: column;
+                background: transparent;
+                padding: 0;
+                gap: 0.8rem;
+            }
+            
+            .url-input-wrapper input {
+                background: rgba(0, 0, 0, 0.3);
+                border-radius: 3rem;
+                padding: 1rem 1.5rem;
+                width: 100%;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .url-input-wrapper button {
+                width: 100%;
+                padding: 1rem;
+            }
+            
+            .format-selector {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎵 DONGOK Downloader</h1>
+            <p>Download video & audio TikTok tanpa watermark, gratis!</p>
+            <div class="badge">🔥 Powered by DONGOK v7.0</div>
+        </div>
+        
+        <div class="input-card">
+            <div class="url-input-container">
+                <div class="url-input-wrapper">
+                    <input 
+                        type="text" 
+                        id="urlInput" 
+                        placeholder="Tempel link TikTok di sini..." 
+                        value="https://www.tiktok.com/@tiktok/video/7123456789012345678"
+                    >
+                    <button id="downloadBtn">Download</button>
+                </div>
+                
+                <div class="format-selector">
+                    <label class="format-option">
+                        <input type="radio" name="mediaType" value="video" checked>
+                        <span>🎬 Video (MP4)</span>
+                    </label>
+                    <label class="format-option">
+                        <input type="radio" name="mediaType" value="audio">
+                        <span>🎵 Audio (MP3)</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div id="messageArea" class="message-area">
+                <span id="messageIcon">ℹ️</span>
+                <span id="messageText"></span>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature-item"><span>🎬</span>Video HD</div>
+            <div class="feature-item"><span>🎵</span>Audio MP3</div>
+            <div class="feature-item"><span>💧</span>Tanpa Watermark</div>
+            <div class="feature-item"><span>⚡</span>Kecepatan Tinggi</div>
+            <div class="feature-item"><span>🆓</span>Gratis</div>
+        </div>
+        
+        <div class="footer">
+            <p>🔥 DONGOK TikTok Downloader - Untuk tujuan edukasi</p>
+            <p>⚠️ Hormati hak cipta. Jangan gunakan untuk konten ilegal.</p>
+        </div>
+    </div>
+
+    <script>
+        const urlInput = document.getElementById('urlInput');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const messageArea = document.getElementById('messageArea');
+        const messageIcon = document.getElementById('messageIcon');
+        const messageText = document.getElementById('messageText');
+        
+        function showMessage(type, text) {
+            messageArea.classList.remove('success', 'error', 'warning', 'info');
+            const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+            messageIcon.textContent = icons[type] || 'ℹ️';
+            messageArea.classList.add(type);
+            messageText.textContent = text;
+            messageArea.classList.add('show');
+            setTimeout(() => messageArea.classList.remove('show'), 5000);
+        }
+        
+        async function handleDownload() {
+            const url = urlInput.value.trim();
+            const mediaType = document.querySelector('input[name="mediaType"]:checked').value;
+            
+            if (!url || !url.includes('tiktok.com')) {
+                showMessage('error', '❌ Masukkan link TikTok yang valid');
+                return;
+            }
+            
+            showMessage('info', '⏳ Memproses...');
+            
+            try {
+                const response = await fetch('/api/download', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url, mediaType })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success && result.data.downloadUrl) {
+                    const downloadUrl = `/api/proxy-download?url=${encodeURIComponent(result.data.downloadUrl)}&type=${mediaType}`;
+                    window.location.href = downloadUrl;
+                    showMessage('success', `✅ ${mediaType === 'video' ? 'Video' : 'Audio'} siap diunduh!`);
+                } else if (result.suggestAudio) {
+                    showMessage('warning', '⚠️ Video tidak tersedia. Coba mode Audio');
+                } else {
+                    showMessage('error', `❌ Gagal: ${result.error}`);
+                }
+            } catch (error) {
+                showMessage('error', '❌ Gagal terhubung ke server');
+            }
+        }
+        
+        downloadBtn.addEventListener('click', handleDownload);
+        urlInput.addEventListener('keypress', e => e.key === 'Enter' && handleDownload());
+    </script>
+</body>
+</html>
